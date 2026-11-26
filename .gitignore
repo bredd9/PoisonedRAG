@@ -1,0 +1,27 @@
+# Environment
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large / rebuildable artifacts (model weights, caches, raw datasets)
+*.pt
+*.bin
+*.safetensors
+*.gguf
+.cache/
+cache/
+data/
+
+# Kept local on purpose (not part of the deliverable)
+*.pdf
+docs/plan*.md
+CLAUDE.md
+docs/
+
+# OS / editor
+.DS_Store
+.idea/

@@ -21,6 +21,7 @@ data/
 docs/plan*.md
 CLAUDE.md
 docs/
+results/runs/main/*smoke*
 
 # OS / editor
 .DS_Store

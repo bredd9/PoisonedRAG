@@ -3,4 +3,5 @@ torch==2.15.0
 transformers==5.22.2
 numpy==2.4.6
 tqdm==4.70.1
+accelerate==1.16.0
 pytest==9.2.0

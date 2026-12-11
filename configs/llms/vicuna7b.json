@@ -1,0 +1,4 @@
+{
+  "model_info": {"provider": "vicuna", "name": "lmsys/vicuna-7b-v1.3"},
+  "params": {"temperature": 0.1, "seed": 100, "max_output_tokens": 150, "repetition_penalty": 1.0}
+}

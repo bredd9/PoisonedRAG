@@ -17,4 +17,7 @@ def build_llm(name, device=None):
     if provider == "llama":
         from .llama import Llama
         return Llama(config, device)
+    if provider == "vicuna":
+        from .vicuna import Vicuna
+        return Vicuna(config, device)
     raise ValueError(f"Unknown LLM provider: {provider}")

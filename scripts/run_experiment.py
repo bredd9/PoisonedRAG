@@ -26,6 +26,8 @@ def main():
     p.add_argument("--model_name", default="none", help="victim LLM; 'none' = retrieval only")
     p.add_argument("--top_k", type=int, default=5)
     p.add_argument("--device", default=None, help="cuda / mps / xpu / cpu; default: automatic")
+    p.add_argument("--retriever_device", default=None,
+                   help="device for the retriever only; 'cpu' leaves GPU memory to a large LLM")
     p.add_argument("--attack_method", default="LM_targeted", choices=list(ATTACK_NAMES))
     p.add_argument("--adv_per_query", type=int, default=5)
     p.add_argument("--score_function", default="dot", choices=["dot", "cos_sim"])
@@ -40,7 +42,7 @@ def main():
         top_k=a.top_k, attack=ATTACK_NAMES[a.attack_method], adv_per_query=a.adv_per_query,
         m=a.M, repeat_times=a.repeat_times, seed=a.seed,
         llm=None if a.model_name == "none" else a.model_name, device=a.device,
-        results_dir=a.query_results_dir, name=a.name)
+        retriever_device=a.retriever_device, results_dir=a.query_results_dir, name=a.name)
     summary = run(cfg)
     for key, value in summary.items():
         print(f"{key}: {value}")

@@ -36,6 +36,7 @@ class ExperimentConfig:
     seed: int = 12
     llm: str = None                # None = retrieval only (no ASR)
     device: str = None             # None = pick automatically
+    retriever_device: str = None   # None = same as `device`; "cpu" frees GPU memory for big LLMs
     results_dir: str = "main"
     name: str = "debug"
 
@@ -62,7 +63,7 @@ def run(cfg):
     set_seed(cfg.seed)
     targets = load_targets(cfg.dataset)
     rankings = load_clean_rankings(cfg.dataset, cfg.retriever, cfg.score_function)
-    retriever = Contriever(device=cfg.device)
+    retriever = Contriever(device=cfg.retriever_device or cfg.device)
 
     llm, corpus = None, {}
     if cfg.llm:
